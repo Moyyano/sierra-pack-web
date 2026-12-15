@@ -1,6 +1,6 @@
 # Sierra Pack · TP-01
 
-Web de la marca ficticia **Sierra Pack**, que vende un único producto: la mochila TP-01 (en Odoo, "Mochila TrekPack 30L"), a 39,90 €.
+Web de la marca ficticia **Sierra Pack**, que vende un único producto: la mochila TP-01 (en Odoo, "Mochila TrekPack 30L"), a 39,90 € + IVA (48,28 € con IVA).
 
 Trabajo grupal de **Sistemas de Información** (URJC, grupo 7): fabricación y cadena de suministro con Odoo.
 

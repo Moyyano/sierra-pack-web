@@ -150,7 +150,7 @@ footer p{color:var(--mute);margin:10px auto 0;max-width:60ch;font-size:15px}
   </div>
   <p class="cwname" id="cwName"></p>
   <div class="dots" id="dots" role="group" aria-label="Elegir color"></div>
-  <div class="cta"><a class="pill" href="#reserva">Reservar la mía · 39,90 €</a><a class="pill ghost" href="#dentro">Ver por dentro</a></div>
+  <div class="cta"><a class="pill" href="#reserva">Reservar la mía · 48,28 €</a><a class="pill ghost" href="#dentro">Ver por dentro</a></div>
 </section>
 
 <div class="marq" aria-hidden="true"><div id="marq"></div></div>
@@ -206,15 +206,15 @@ footer p{color:var(--mute);margin:10px auto 0;max-width:60ch;font-size:15px}
     </div>
     <div class="buy">
       <div>
-        <p class="price">39,90 €</p>
-        <span class="note">+ IVA (48,28 € con IVA) · envío gratis en España · entrega en 3 semanas</span>
+        <p class="price">48,28 €</p>
+        <span class="note">IVA incluido (39,90 € + IVA) · envío gratis en España · entrega en 3 semanas</span>
       </div>
       <ol class="steps">
         <li>Pulsa el botón y entra en nuestra tienda.</li>
         <li>Añade la TP-01 al carrito y pon tus datos de envío.</li>
         <li>Paga por transferencia y ya está: tu mochila queda reservada.</li>
       </ol>
-      <a class="pill" href="https://sierra-pack1.odoo.com/shop/tp-01-mochila-trekpack-30l-8" target="_blank" rel="noopener" id="buyBtn">Reservar mi TP-01 · 39,90 €</a>
+      <a class="pill" href="https://sierra-pack1.odoo.com/shop/tp-01-mochila-trekpack-30l-8" target="_blank" rel="noopener" id="buyBtn">Reservar mi TP-01 · 48,28 €</a>
       <p class="note">La tienda funciona con Odoo: cada reserva entra directamente como pedido de venta y pone en marcha la fabricación.</p>
     </div>
   </div>
@@ -288,7 +288,7 @@ document.getElementById('next').addEventListener('click',()=>show(i+1));
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,#spin'))return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
 
-document.getElementById('grid').innerHTML=C.map((c,k)=>`<button class="cw" data-k="${k}"><div class="box"><img src="${frame(k,0)}" alt="" loading="lazy" width="453" height="453"></div><b>TP-01 ${esc(c.n)}</b><span>Drop 01 · 39,90 €</span></button>`).join('');
+document.getElementById('grid').innerHTML=C.map((c,k)=>`<button class="cw" data-k="${k}"><div class="box"><img src="${frame(k,0)}" alt="" loading="lazy" width="453" height="453"></div><b>TP-01 ${esc(c.n)}</b><span>Drop 01 · 48,28 €</span></button>`).join('');
 document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.cw');if(b){show(+b.dataset.k);document.getElementById('top').scrollIntoView()}});
 
 document.getElementById('partsFig').innerHTML=`<div class="shot"><img src="${frame(0,0)}" alt="Mochila TP-01 Granito de frente, con sus partes numeradas" width="453" height="453" loading="lazy">${[[60,10],[22,24],[58,45],[27,51],[15,76],[62,72]].map(([x,y],k)=>`<span class="n" style="left:${x}%;top:${y}%">${k+1}</span>`).join('')}</div>`;
