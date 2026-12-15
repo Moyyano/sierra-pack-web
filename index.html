@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sierra Pack TP-01</title>
-<meta name="claude:search" content="Web minimalista de Sierra Pack, una marca ficticia de un solo producto: la mochila deportiva TP-01. Fondo blanco, logo de letras redondeadas de colores, la mochila en el centro con un visor 360 que gira al arrastrar y flechas para cambiar de color, cinta de preventa, cuadrícula de colores, despiece con detalles y formulario de reserva. Parecida a la web de una marca de zapatillas de un solo modelo.">
+<meta name="claude:search" content="Web minimalista de Sierra Pack, una marca ficticia de un solo producto: la mochila deportiva TP-01. Fondo blanco, logo de letras redondeadas de colores, la mochila en el centro con un visor 360 que gira al arrastrar y flechas para cambiar de color, cinta de preventa, cuadrícula de colores, despiece con detalles y botón de reserva que lleva a la tienda de Odoo. Parecida a la web de una marca de zapatillas de un solo modelo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap">
 <style>
@@ -107,7 +107,9 @@ h2{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:60
 .drop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 @media(max-width:760px){.drop{grid-template-columns:minmax(0,1fr)}}
 .price{font:600 44px Fredoka,sans-serif;margin:4px 0 2px}
-form{display:grid;gap:14px;background:var(--soft);padding:22px;border-radius:22px}
+.buy{display:grid;gap:14px;background:var(--soft);padding:22px;border-radius:22px;align-content:start}
+.buy .pill{justify-content:center;min-height:54px;font-size:17px}
+.steps{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--ink)}
 form label{display:grid;gap:6px;font-weight:500}
 input,select{font:16px Outfit,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid transparent;background:var(--bg);color:var(--ink)}
 .ok{display:none;background:var(--acc);color:#fff;border-radius:16px;padding:14px 16px;font-weight:500}
@@ -202,24 +204,19 @@ footer p{color:var(--mute);margin:10px auto 0;max-width:60ch;font-size:15px}
         <img src="img/montana.webp" alt="Excursionista con la TP-01 Musgo mirando un valle de montaña al amanecer" loading="lazy" style="object-position:45% 60%">
       </div>
     </div>
-    <form id="form" novalidate>
+    <div class="buy">
       <div>
         <p class="price">39,90 €</p>
-        <span class="note">IVA incluido · envío gratis en España · entrega en 3 semanas</span>
+        <span class="note">+ IVA (48,28 € con IVA) · envío gratis en España · entrega en 3 semanas</span>
       </div>
-      <label for="fColor">Color
-        <select id="fColor"></select>
-      </label>
-      <label for="fName">Nombre
-        <input id="fName" autocomplete="name" required>
-      </label>
-      <label for="fMail">Correo
-        <input id="fMail" type="email" autocomplete="email" required>
-      </label>
-      <button class="pill" type="submit">Reservar mi TP-01</button>
-      <p class="ok" id="ok" role="status"></p>
-      <p class="note">Maqueta: en Odoo, este botón crea el pedido de venta.</p>
-    </form>
+      <ol class="steps">
+        <li>Pulsa el botón y entra en nuestra tienda.</li>
+        <li>Añade la TP-01 al carrito y pon tus datos de envío.</li>
+        <li>Paga por transferencia y ya está: tu mochila queda reservada.</li>
+      </ol>
+      <a class="pill" href="https://sierra-pack1.odoo.com/shop/tp-01-mochila-trekpack-30l-8" target="_blank" rel="noopener" id="buyBtn">Reservar mi TP-01 · 39,90 €</a>
+      <p class="note">La tienda funciona con Odoo: cada reserva entra directamente como pedido de venta y pone en marcha la fabricación.</p>
+    </div>
   </div>
 </section>
 
@@ -264,9 +261,8 @@ const F=8,frame=(k,f)=>`img/${C[k].n.toLowerCase()}-${f+1}.webp`;
 const cache={};
 function preload(k){if(cache[k])return;cache[k]=1;for(let f=0;f<F;f++){const im=new Image();im.src=frame(k,f)}}
 let i=0;
-const fig=document.getElementById('heroFig'),nm=document.getElementById('cwName'),dots=document.getElementById('dots'),sel=document.getElementById('fColor');
+const fig=document.getElementById('heroFig'),nm=document.getElementById('cwName'),dots=document.getElementById('dots');
 dots.innerHTML=C.map((c,k)=>`<button style="background:${c.h}" aria-label="${esc(c.n)}" aria-pressed="false" data-k="${k}"></button>`).join('');
-sel.innerHTML=C.map((c,k)=>`<option value="${k}">TP-01 ${esc(c.n)}</option>`).join('');
 const spin=document.getElementById('spin'),spinImg=document.getElementById('spinImg'),ring=document.getElementById('ring');
 ring.innerHTML='<i></i>'.repeat(F);
 let f=0;
@@ -276,7 +272,6 @@ function show(k){
  preload(i);turn(f);spinImg.alt=`Mochila TP-01 ${c.n}`;
  nm.innerHTML=`TP-01 ${esc(c.n)}<small>${esc(c.d)}</small>`;
  dots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- sel.value=i;
 }
 show(0);
 let auto=null;
@@ -292,7 +287,6 @@ document.getElementById('prev').addEventListener('click',()=>show(i-1));
 document.getElementById('next').addEventListener('click',()=>show(i+1));
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,#spin'))return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
-sel.addEventListener('change',()=>show(+sel.value));
 
 document.getElementById('grid').innerHTML=C.map((c,k)=>`<button class="cw" data-k="${k}"><div class="box"><img src="${frame(k,0)}" alt="" loading="lazy" width="453" height="453"></div><b>TP-01 ${esc(c.n)}</b><span>Drop 01 · 39,90 €</span></button>`).join('');
 document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.cw');if(b){show(+b.dataset.k);document.getElementById('top').scrollIntoView()}});
@@ -334,14 +328,7 @@ car.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clien
 car.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){go(cur+(d<0?1:-1));play()}});
 play();
 
-const form=document.getElementById('form'),ok=document.getElementById('ok');
-form.addEventListener('submit',e=>{
- e.preventDefault();
- const n=document.getElementById('fName').value.trim(),m=document.getElementById('fMail').value.trim();
- if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='Pon tu nombre y un correo válido.';ok.classList.add('on');return}
- ok.textContent=`Hecho, ${n}. Tu TP-01 ${C[+sel.value].n} está reservada. Te escribiremos a ${m}.`;
- ok.classList.add('on');form.reset();sel.value=i;
-});
+
 }
 </script>
 </body>

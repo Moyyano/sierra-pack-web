@@ -8,7 +8,7 @@ Trabajo grupal de **Sistemas de Información** (URJC, grupo 7): fabricación y c
 - Visor 360° de la mochila: se arrastra para girarla, en 5 colores (Granito, Piedra, Pizarra, Musgo y Arcilla).
 - Carrusel automático de fotos de uso: ciudad, campus, montaña y gimnasio.
 - Despiece con las partes de la mochila, preventa "Drop 01" y preguntas frecuentes.
-- Formulario de reserva de maqueta. En Odoo, la reserva se convierte en un pedido de venta.
+- Botón de reserva conectado a la tienda de Odoo (sierra-pack1.odoo.com): cada reserva entra en Odoo como pedido de venta.
 
 Es una página estática (HTML, CSS y JavaScript, sin dependencias). Para verla, abre `index.html` en el navegador.
 
