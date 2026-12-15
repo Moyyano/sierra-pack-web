@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sierra Pack TP-01</title>
+<meta name="claude:search" content="Web minimalista de Sierra Pack, una marca ficticia de un solo producto: la mochila deportiva TP-01. Fondo blanco, logo de letras redondeadas de colores, la mochila en el centro con un visor 360 que gira al arrastrar y flechas para cambiar de color, cinta de preventa, cuadrícula de colores, despiece con detalles y formulario de reserva. Parecida a la web de una marca de zapatillas de un solo modelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:light-dark(#fff,#121314);--ink:light-dark(#141414,#f2f1ee);--mute:light-dark(#8a8a8a,#9a9a9a);--soft:light-dark(#f3f2ef,#1c1d1f);--acc:#ff6a13;--c:#3a3d42}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.pill,.marq,.cw b{font-family:Fredoka,Outfit,sans-serif}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+
+header{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+header nav{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+header .side{font-size:14px;color:var(--mute)}
+.logo{font-weight:700;font-size:clamp(34px,6vw,52px);line-height:1;letter-spacing:-.02em;text-decoration:none}
+.logo span:nth-child(1){color:var(--acc)}.logo span:nth-child(2){color:#56708a}.logo span:nth-child(3){color:#5e6b45}.logo span:nth-child(4){color:#b5643f}.logo span:nth-child(5){color:#3a3d42}.logo span:nth-child(6){color:#b9a98c}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:0;font:600 15px Fredoka,sans-serif;text-decoration:none;cursor:pointer;background:var(--acc);color:#fff}
+.pill.alt{background:#56708a}
+.pill.ghost{background:var(--soft);color:var(--ink)}
+.pill:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.hero{text-align:center;padding-top:clamp(20px,3vw,40px)}
+.hero h1{display:inline-block;margin:0;font-size:clamp(36px,6vw,52px);line-height:1.05;font-weight:600;position:relative;z-index:0}
+.hero h1::after{content:"";position:absolute;left:-10px;right:-10px;bottom:4px;height:40%;background:var(--acc);opacity:.35;border-radius:8px;z-index:-1;transform:rotate(-1.2deg)}
+.hero p.lead{margin:12px 0 0;font-size:18px;color:var(--mute)}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;max-width:900px;margin:8px auto 0}
+.arrow{width:52px;height:52px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+.stage figure{margin:0;position:relative}
+.spin{position:relative;width:min(460px,78vw);margin:auto;background:#fff;border-radius:28px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.spin:active{cursor:grabbing}
+.spin img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:28px;pointer-events:none}
+.spin:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.hint{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:6px 14px;border-radius:99px;background:var(--soft);font:500 14px Outfit,sans-serif;color:var(--ink)}
+.hint b{color:var(--acc);font-family:Fredoka,sans-serif}
+.ring{display:flex;gap:5px;justify-content:center;margin-top:8px}
+.ring i{width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.ring i.on{background:var(--acc)}
+.shot{position:relative;background:#fff;border-radius:28px;max-width:460px;margin:auto}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:28px}
+.shot .n{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:600 16px Fredoka,sans-serif;box-shadow:0 0 0 3px #fff}
+.cwname{margin:4px 0 0;font:600 20px Fredoka,sans-serif}
+.cwname small{display:block;font:400 15px Outfit,sans-serif;color:var(--mute)}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.dots button{width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--soft);cursor:pointer;padding:0}
+.dots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.cta{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+
+.marq{overflow:hidden;background:var(--acc);color:#fff;font-weight:600;font-size:clamp(20px,3vw,30px);white-space:nowrap;padding-block:10px}
+.marq div{display:inline-block;animation:m 28s linear infinite}
+@keyframes m{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}html{scroll-behavior:auto}}
+
+.slot{position:relative;border-radius:22px;overflow:hidden;background:var(--soft);display:grid;place-items:center;aspect-ratio:16/9}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .ph{text-align:center;padding:20px;color:var(--mute);max-width:440px}
+.slot .ph b{display:block;color:var(--ink);font:600 22px Fredoka,sans-serif;margin-bottom:4px}
+.slot label{position:absolute;right:12px;bottom:12px;z-index:2}
+.slot input{position:absolute;width:1px;height:1px;opacity:0}
+.car{touch-action:pan-y}
+.car .sl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+.car .sl.on{opacity:1}
+.car .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.car .nv{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#141414;font-size:20px;cursor:pointer}
+.car .nv.l{left:14px}.car .nv.r{right:14px}
+.car .cd{position:absolute;left:0;right:0;bottom:14px;z-index:2;display:flex;gap:8px;justify-content:center}
+.car .cd button{width:10px;height:10px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.6);cursor:pointer;transition:width .3s}
+.car .cd button[aria-current=true]{width:28px;background:var(--acc)}
+.car.one .nv,.car.one .cd{display:none}
+
+h2{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cw{background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.cw .box{background:#f3f2ef;border-radius:18px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;transition:transform .2s}
+.cw:hover .box{transform:translateY(-4px)}
+.cw img{width:100%;height:auto;aspect-ratio:1;mix-blend-mode:multiply}
+.cw b{display:block;margin-top:10px;font-weight:600;font-size:17px}
+.cw span{color:var(--mute);font-size:15px}
+
+.parts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.parts ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.parts li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.parts li i{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:600 17px Fredoka,sans-serif;font-style:normal}
+.parts li b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
+.parts li span{color:var(--mute)}
+@media(max-width:760px){.parts{grid-template-columns:minmax(0,1fr)}}
+
+.why{background:var(--ink);color:var(--bg)}
+.why .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:24px}
+.why h3{font-size:26px;margin:0 0 6px;font-weight:600;color:var(--acc)}
+.why p{margin:0;opacity:.82}
+.big{font:600 clamp(40px,8vw,88px)/1 Fredoka,sans-serif;margin:0}
+
+.drop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.drop{grid-template-columns:minmax(0,1fr)}}
+.price{font:600 44px Fredoka,sans-serif;margin:4px 0 2px}
+form{display:grid;gap:14px;background:var(--soft);padding:22px;border-radius:22px}
+form label{display:grid;gap:6px;font-weight:500}
+input,select{font:16px Outfit,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid transparent;background:var(--bg);color:var(--ink)}
+.ok{display:none;background:var(--acc);color:#fff;border-radius:16px;padding:14px 16px;font-weight:500}
+.ok.on{display:block}
+.note{font-size:14px;color:var(--mute)}
+
+details{border-top:2px solid var(--soft);padding:16px 0}
+details:last-child{border-bottom:2px solid var(--soft)}
+summary{cursor:pointer;font:600 20px Fredoka,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--acc)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
+
+footer{border-top:2px solid var(--soft);text-align:center}
+footer p{color:var(--mute);margin:10px auto 0;max-width:60ch;font-size:15px}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="side">Drop 01 · preventa</span>
+  <a class="logo" href="#top" aria-label="Sierra Pack, inicio"><span>s</span><span>i</span><span>e</span><span>r</span><span>r</span><span>a</span></a>
+  <nav><a class="pill" href="#reserva">Reservar</a><a class="pill alt" href="#info">Info</a></nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <h1>La TP-01 de Sierra Pack</h1>
+  <p class="lead">Cárgala. Ajústala. Llévala a todas partes.</p>
+  <div class="stage">
+    <button class="arrow" id="prev" aria-label="Color anterior">←</button>
+    <figure id="heroFig">
+      <div class="spin" id="spin" tabindex="0" role="img" aria-label="Mochila TP-01 en vista 360. Arrastra o usa las flechas del teclado para girarla."><img id="spinImg" alt="" width="453" height="453" draggable="false"></div>
+      <p class="hint"><b>360°</b> Arrastra la mochila para girarla</p>
+      <div class="ring" id="ring" aria-hidden="true"></div>
+    </figure>
+    <button class="arrow" id="next" aria-label="Color siguiente">→</button>
+  </div>
+  <p class="cwname" id="cwName"></p>
+  <div class="dots" id="dots" role="group" aria-label="Elegir color"></div>
+  <div class="cta"><a class="pill" href="#reserva">Reservar la mía · 39,90 €</a><a class="pill ghost" href="#dentro">Ver por dentro</a></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="band">
+  <div class="wrap">
+    <div class="slot car" id="car" role="region" aria-roledescription="carrusel" aria-label="Conoce la TP-01">
+      <button class="nv l" aria-label="Foto anterior">←</button>
+      <button class="nv r" aria-label="Foto siguiente">→</button>
+      <div class="cd" id="carDots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="colores">
+  <div class="wrap">
+    <h2>Un modelo. Cinco colores.</h2>
+    <p class="sub">La misma mochila de siempre en cinco tonos de montaña. Los tiradores, las cintas y la hebilla del pecho son naranjas en todas.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="dentro" style="background:var(--soft)">
+  <div class="wrap parts">
+    <figure id="partsFig" style="margin:0"></figure>
+    <div>
+      <h2>Pensada hasta el último detalle</h2>
+      <p class="sub">Solo hacemos una mochila, así que cada pieza está para algo.</p>
+      <ol id="parts"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band why" id="info">
+  <div class="wrap">
+    <p class="big">Una. La mochila.</p>
+    <div class="row">
+      <div><h3>Deja de elegir</h3><p>La misma mochila sirve para ir a clase, al trabajo, de viaje o a la montaña. No necesitas tres.</p></div>
+      <div><h3>Cada una, numerada</h3><p>Una placa delante con su número. Sabemos qué tela lleva, cuándo se cosió y quién la tiene.</p></div>
+      <div><h3>Reparación de por vida</h3><p>Si algo se rompe, nos la mandas y la arreglamos. Una mochila es para muchos años, no para una temporada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reserva">
+  <div class="wrap drop">
+    <div>
+      <h2>Drop 01</h2>
+      <p class="sub">La primera tanda son 100 mochilas numeradas del 001 al 100. Cuando se acaben, la siguiente tanda empieza de cero.</p>
+      <div class="slot" id="slotLife" style="aspect-ratio:4/3">
+        <img src="img/montana.webp" alt="Excursionista con la TP-01 Musgo mirando un valle de montaña al amanecer" loading="lazy" style="object-position:45% 60%">
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div>
+        <p class="price">39,90 €</p>
+        <span class="note">IVA incluido · envío gratis en España · entrega en 3 semanas</span>
+      </div>
+      <label for="fColor">Color
+        <select id="fColor"></select>
+      </label>
+      <label for="fName">Nombre
+        <input id="fName" autocomplete="name" required>
+      </label>
+      <label for="fMail">Correo
+        <input id="fMail" type="email" autocomplete="email" required>
+      </label>
+      <button class="pill" type="submit">Reservar mi TP-01</button>
+      <p class="ok" id="ok" role="status"></p>
+      <p class="note">Maqueta: en Odoo, este botón crea el pedido de venta.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Preguntas</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <a class="logo" href="#top"><span>s</span><span>i</span><span>e</span><span>r</span><span>r</span><span>a</span></a>
+  <p>Sierra Pack es una marca ficticia creada para un trabajo de Sistemas de Información (URJC, grupo 7). Las imágenes son de ejemplo.</p>
+</footer>
+
+<script>
+{
+const C=[
+ {n:'Granito',h:'#3a3d42',d:'Gris carbón, el color de siempre'},
+ {n:'Piedra',h:'#d8ccb8',d:'Beige claro de roca caliza'},
+ {n:'Pizarra',h:'#56708a',d:'Azul gris de tejado de montaña'},
+ {n:'Musgo',h:'#5e6b45',d:'Verde apagado de bosque'},
+ {n:'Arcilla',h:'#b5643f',d:'Terracota de tierra roja'}
+];
+const PARTS=[
+ ['Tapa con bolsillo','Arriba, para las llaves, la cartera y lo que necesitas a mano. 30 litros en total.'],
+ ['Arnés tipo chaleco','Tirantes de malla transpirable con bolsillo para el móvil y hebilla magnética naranja en el pecho.'],
+ ['Cordón elástico','Delante, para sujetar una chaqueta, una toalla o el casco sin abrir la mochila.'],
+ ['Bolsillos de malla','Uno a cada lado para la botella. Se estiran y se sacan sin quitarte la mochila.'],
+ ['Cinturón con bolsillos','Reparte el peso en la cadera. Ideal para correr al bus, al gimnasio o al monte.'],
+ ['Placa numerada','Delante, con el número de tu mochila: 001 de 100.']
+];
+const FAQ=[
+ ['¿Por qué solo una mochila?','Porque preferimos hacer una muy bien que diez normales. Todo nuestro diseño, nuestras pruebas y nuestro cuidado van a la TP-01.'],
+ ['¿Qué significa preventa?','Reservas tu mochila y la fabricamos para ti. Con cada reserva sabemos cuánta tela, cremalleras y hebillas tenemos que comprar.'],
+ ['¿Cuánto tarda en llegar?','Unas tres semanas desde la reserva. Te avisamos cuando sale del taller.'],
+ ['¿Y si se rompe?','La reparamos gratis, para siempre. Nos escribes, nos la mandas y te la devolvemos arreglada.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=8,frame=(k,f)=>`img/${C[k].n.toLowerCase()}-${f+1}.webp`;
+const cache={};
+function preload(k){if(cache[k])return;cache[k]=1;for(let f=0;f<F;f++){const im=new Image();im.src=frame(k,f)}}
+let i=0;
+const fig=document.getElementById('heroFig'),nm=document.getElementById('cwName'),dots=document.getElementById('dots'),sel=document.getElementById('fColor');
+dots.innerHTML=C.map((c,k)=>`<button style="background:${c.h}" aria-label="${esc(c.n)}" aria-pressed="false" data-k="${k}"></button>`).join('');
+sel.innerHTML=C.map((c,k)=>`<option value="${k}">TP-01 ${esc(c.n)}</option>`).join('');
+const spin=document.getElementById('spin'),spinImg=document.getElementById('spinImg'),ring=document.getElementById('ring');
+ring.innerHTML='<i></i>'.repeat(F);
+let f=0;
+function turn(n){f=((n%F)+F)%F;spinImg.src=frame(i,f);ring.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===f))}
+function show(k){
+ i=(k+C.length)%C.length;const c=C[i];
+ preload(i);turn(f);spinImg.alt=`Mochila TP-01 ${c.n}`;
+ nm.innerHTML=`TP-01 ${esc(c.n)}<small>${esc(c.d)}</small>`;
+ dots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ sel.value=i;
+}
+show(0);
+let auto=null;
+function stopAuto(){if(auto){clearInterval(auto);auto=null}}
+let drag=null;
+spin.addEventListener('pointerdown',e=>{stopAuto();drag={x:e.clientX,f};spin.setPointerCapture(e.pointerId)});
+spin.addEventListener('pointermove',e=>{if(!drag)return;const step=Math.max(24,spin.clientWidth/14);turn(drag.f+Math.round((e.clientX-drag.x)/step))});
+const end=()=>{drag=null};
+spin.addEventListener('pointerup',end);spin.addEventListener('pointercancel',end);
+spin.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();stopAuto();turn(f+(e.key==='ArrowRight'?1:-1))}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let n=0;auto=setInterval(()=>{turn(f+1);if(++n>=F)stopAuto()},180)}
+document.getElementById('prev').addEventListener('click',()=>show(i-1));
+document.getElementById('next').addEventListener('click',()=>show(i+1));
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,#spin'))return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+sel.addEventListener('change',()=>show(+sel.value));
+
+document.getElementById('grid').innerHTML=C.map((c,k)=>`<button class="cw" data-k="${k}"><div class="box"><img src="${frame(k,0)}" alt="" loading="lazy" width="453" height="453"></div><b>TP-01 ${esc(c.n)}</b><span>Drop 01 · 39,90 €</span></button>`).join('');
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.cw');if(b){show(+b.dataset.k);document.getElementById('top').scrollIntoView()}});
+
+document.getElementById('partsFig').innerHTML=`<div class="shot"><img src="${frame(0,0)}" alt="Mochila TP-01 Granito de frente, con sus partes numeradas" width="453" height="453" loading="lazy">${[[60,10],[22,24],[58,45],[27,51],[15,76],[62,72]].map(([x,y],k)=>`<span class="n" style="left:${x}%;top:${y}%">${k+1}</span>`).join('')}</div>`;
+document.getElementById('parts').innerHTML=PARTS.map(([t,d],k)=>`<li><i>${k+1}</i><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('');
+document.getElementById('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+document.getElementById('marq').textContent=('Drop 01 · 100 mochilas numeradas · Reserva la tuya · ').repeat(8);
+
+document.querySelectorAll('.slot input').forEach(inp=>inp.addEventListener('change',()=>{
+ const f=inp.files&&inp.files[0];if(!f)return;
+ const slot=document.getElementById(inp.dataset.for);let img=slot.querySelector('img');
+ if(!img){img=document.createElement('img');img.alt='Imagen de la TP-01';slot.prepend(img)}
+ img.src=URL.createObjectURL(f);
+}));
+
+const SLIDES=[
+ ['img/ciudad.webp','Chico caminando por una calle de la ciudad con la TP-01 Granito a la espalda'],
+ ['img/campus.webp','Tres estudiantes entrando en la universidad con la TP-01 en Pizarra, Musgo y Arcilla'],
+ ['img/montana.webp','Excursionista con la TP-01 Musgo mirando un valle de montaña al amanecer'],
+ ['img/gimnasio.webp','La TP-01 Arcilla en el suelo del gimnasio, con un deportista desenfocado detrás']
+];
+const car=document.getElementById('car'),cd=document.getElementById('carDots');
+car.insertAdjacentHTML('afterbegin',SLIDES.map(([src,alt],k)=>`<figure class="sl${k?'':' on'}"><img src="${src}" alt="${esc(alt)}" ${k?'loading="lazy"':''}></figure>`).join(''));
+cd.innerHTML=SLIDES.map((_,k)=>`<button aria-label="Foto ${k+1}" aria-current="${!k}"></button>`).join('');
+car.classList.toggle('one',SLIDES.length<2);
+let cur=0,timer=null;
+function go(n){cur=(n+SLIDES.length)%SLIDES.length;car.querySelectorAll('.sl').forEach((e,k)=>e.classList.toggle('on',k===cur));cd.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===cur))}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(){if(reduce||SLIDES.length<2)return;clearInterval(timer);timer=setInterval(()=>go(cur+1),4500)}
+function pause(){clearInterval(timer)}
+car.querySelector('.l').addEventListener('click',()=>{go(cur-1);play()});
+car.querySelector('.r').addEventListener('click',()=>{go(cur+1);play()});
+cd.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go([...cd.children].indexOf(b));play()}});
+car.addEventListener('mouseenter',pause);car.addEventListener('mouseleave',play);
+car.addEventListener('focusin',pause);car.addEventListener('focusout',play);
+let sx=null;
+car.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX});
+car.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){go(cur+(d<0?1:-1));play()}});
+play();
+
+const form=document.getElementById('form'),ok=document.getElementById('ok');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=document.getElementById('fName').value.trim(),m=document.getElementById('fMail').value.trim();
+ if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='Pon tu nombre y un correo válido.';ok.classList.add('on');return}
+ ok.textContent=`Hecho, ${n}. Tu TP-01 ${C[+sel.value].n} está reservada. Te escribiremos a ${m}.`;
+ ok.classList.add('on');form.reset();sel.value=i;
+});
+}
+</script>
+</body>
+</html>
